@@ -2,7 +2,7 @@
 Author: Daniela Pena
 
 ## The business:
-Bulls Baycare is a medical system within USF for students, faculty, and staff. This is a hypothetical medical system serving USF's community. Patients enter information from a physician's order and can find out different types of tests, their estimated/average costs, prep required for them (like fasting), turnaround time for results, and request appointments.
+Bulls Baycare is a medical system within USF for students, faculty, and staff. This is a hypothetical medical system serving USF's community. Patients enter information from a physician's order and can find out different types of tests, their estimated/average costs, prep required for them (like fasting), turnaround time for results, and submit change requests.
 
 ## Who uses it                    
 The chat: patients. The Staff tab: staff.

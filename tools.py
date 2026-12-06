@@ -3,6 +3,27 @@
 
 import database
 
+IGNORED_WORDS = {
+    "a",
+    "an",
+    "the",
+    "is",
+    "to",
+    "for",
+    "of",
+    "and",
+    "that",
+    "because",
+    "my",
+    "i",
+    "am",
+    "reason",
+    "request",
+    "requested",
+    "change",
+    "update",
+}
+
 
 class BullsBaycareTools:
     """The tools Betsy can use to access the Bulls Baycare database."""
@@ -173,7 +194,7 @@ class BullsBaycareTools:
             if not self.customer_said(history, proposed_value):
                 return "The user has not provided that proposed value. Ask them for it."
 
-            if not self.customer_said(history, reason):
+            if not self.customer_said(history, reason, threshold=0.40):
                 return "The user has not provided that reason. Ask them for it."
 
             return self.request_test_change(test_id, field_name, proposed_value, reason)
@@ -204,12 +225,18 @@ class BullsBaycareTools:
 
         return " " + " ".join(cleaned) + " "
 
-    def customer_said(self, history, text):
-        """Check whether the user actually provided a value."""
-        wanted = self.words(text)
+    def customer_said(self, history, text, threshold=0.80):
+        """Check whether the user provided the important words in a value."""
+        wanted = set(self.words(text).split()) - IGNORED_WORDS
 
-        for message in history:
-            if message["role"] == "user" and wanted in self.words(message["content"]):
-                return True
+        if not wanted:
+            return False
 
-        return False
+        user_messages = " ".join(
+            message["content"] for message in history if message["role"] == "user"
+        )
+
+        provided = set(self.words(user_messages).split()) - IGNORED_WORDS
+        matches = wanted.intersection(provided)
+
+        return len(matches) / len(wanted) >= threshold
