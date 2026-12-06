@@ -1,7 +1,6 @@
 # Bulls Baycare Support Agent
 
-<!-- Replace with YT video ID after recording/publishing  demonstration. -->
-[![Watch the Bulls Baycare demo](paste_here)
+[![Watch the Bulls Baycare demo](https://img.youtube.com/vi/qX1ZApcCLXI/0.jpg)](https://www.youtube.com/watch?v=qX1ZApcCLXI)
 
 ## What it does
 
