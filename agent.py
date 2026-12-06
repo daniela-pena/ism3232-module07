@@ -40,7 +40,10 @@ class SupportChatbot:
     def choose_reply(self, user_message):
         """Pass sensitive or high-risk questions to a person. Send other questions to the model."""
         if self.needs_human(user_message.lower()):
-            return "I can't help with that here. I'm passing you to a human agent."
+            return (
+                "I can't help with that here. I'm passing you to a human agent. "
+                "If you are experiencing a medical emergency, call 911 now."
+            )
         return self.model_reply()
 
     def needs_human(self, text):

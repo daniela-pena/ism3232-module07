@@ -224,3 +224,14 @@ def update_test_preparation(db_file, test_id, preparation):
         "UPDATE diagnostic_tests SET preparation = ? WHERE test_id = ?",
         (preparation, test_id),
     )
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS test_costs")
+    conn.execute("DROP TABLE IF EXISTS diagnostic_tests")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
