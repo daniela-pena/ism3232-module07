@@ -1,16 +1,17 @@
-# tests/test_database.py
-
 import sqlite3
 
 import pytest
 
 from database import (
     add_change_request,
+    all_test_names,
     approve_request,
     create_tables,
     find_request,
     find_test,
     reject_request,
+    turnaround_report,
+    update_test_preparation,
 )
 
 
@@ -138,3 +139,53 @@ def test_reject_request_does_not_change_original_test(db_file):
     test_final = find_test(db_file, 1)
 
     assert test_final["preparation"] == original_preparation
+
+
+def test_turnaround_report_counts_tests(db_file):
+    """The report should count tests grouped by turnaround time."""
+    result = turnaround_report(db_file)
+
+    assert result == [
+        {
+            "test_turnaround_time": "1-2 business days",
+            "tests": 4,
+        },
+        {
+            "test_turnaround_time": "2-3 business days",
+            "tests": 1,
+        },
+    ]
+
+
+def test_all_test_names_returns_all_names(db_file):
+    """The function should return all diagnostic test names."""
+    result = all_test_names(db_file)
+
+    assert len(result) == 5
+    assert "Complete Blood Count (CBC)" in result
+    assert "Lipid Panel" in result
+
+
+def test_update_test_preparation_changes_only_selected_test(db_file):
+    """Updating preparation should not change other diagnostic tests."""
+    original_test = find_test(db_file, 1)
+    original_other_test = find_test(db_file, 2)
+
+    update_test_preparation(
+        db_file,
+        1,
+        "Fast for 12 hours before the test.",
+    )
+
+    updated_test = find_test(db_file, 1)
+    unchanged_test = find_test(db_file, 2)
+
+    assert updated_test["preparation"] == ("Fast for 12 hours before the test.")
+    assert unchanged_test["preparation"] == (original_other_test["preparation"])
+
+    # Updating a test ID that does not exist should raise an error.
+    with pytest.raises(ValueError, match="Diagnostic test not found"):
+        update_test_preparation(db_file, 10, "New instructions.")
+
+    # Confirm the original test was actually changed.
+    assert original_test["preparation"] != updated_test["preparation"]

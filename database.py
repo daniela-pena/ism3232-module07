@@ -192,3 +192,35 @@ def reject_request(db_file, number, reviewed_by="Staff"):
     )
 
     return f"Request {number} rejected."
+
+
+def turnaround_report(db_file):
+    """Return the number of diagnostic tests for each turnaround time."""
+    sql = """
+        SELECT test_turnaround_time, COUNT(*) AS tests
+        FROM diagnostic_tests
+        GROUP BY test_turnaround_time
+        ORDER BY test_turnaround_time
+    """
+    return query_all(db_file, sql)
+
+
+def all_test_names(db_file):
+    """Return the names of all diagnostic tests for a dropdown."""
+    rows = query_all(
+        db_file,
+        "SELECT test_name FROM diagnostic_tests ORDER BY test_name",
+    )
+    return [row["test_name"] for row in rows]
+
+
+def update_test_preparation(db_file, test_id, preparation):
+    """Update the preparation instructions for one diagnostic test."""
+    if find_test(db_file, test_id) is None:
+        raise ValueError("Diagnostic test not found.")
+
+    change(
+        db_file,
+        "UPDATE diagnostic_tests SET preparation = ? WHERE test_id = ?",
+        (preparation, test_id),
+    )
