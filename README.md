@@ -1,7 +1,7 @@
 # Bulls Baycare Support Agent
 
-<!-- Replace VIDEO_ID with your YouTube video ID after uploading your demonstration. -->
-[![Watch the Bulls Baycare demo](https://img.youtube.com/vi/VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+<!-- Replace with YT video ID after recording/publishing  demonstration. -->
+[![Watch the Bulls Baycare demo](paste_here)
 
 ## What it does
 
